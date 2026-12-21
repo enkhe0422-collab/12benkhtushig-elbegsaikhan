@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чингис Хаан — Дэлхийн Хамгийн Том Эзэнт Гүрнийг Үндэслэгч</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts with Full Cyrillic Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#12161C',
+                        slateBorder: '#232934',
+                        parchment: '#F4F1EA',
+                        sand: '#B9B2A6',
+                        gold: '#D4AF37',
+                        goldLight: '#F3D37A',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Editorial Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B0D10; }
+        ::-webkit-scrollbar-thumb { background: #232934; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        body {
+            background-color: #0B0D10;
+            color: #F4F1EA;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ken Burns Slow Zoom Animation for Hero Background */
+        @keyframes kenBurns {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            50% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+            100% { transform: scale(1) translate3d(0, 0, 0); }
+        }
+        .ken-burns {
+            animation: kenBurns 28s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Reading Progress Bar */
+        #progress-bar {
+            background: linear-gradient(90deg, #9C7A1F 0%, #D4AF37 50%, #F3D37A 100%);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+        }
+
+        /* Hairline Gold Divider */
+        .hairline-gold {
+            background: linear-gradient(90deg, rgba(212,175,55,0) 0%, rgba(212,175,55,0.6) 50%, rgba(212,175,55,0) 100%);
+            height: 1px;
+        }
+
+        /* Glassmorphism Card Glow */
+        .glass-card {
+            background: rgba(18, 22, 28, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.14);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 18px 40px -15px rgba(212, 175, 55, 0.16);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Timeline Accordion */
+        .timeline-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .timeline-item.active .timeline-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .timeline-item.active .timeline-chevron {
+            transform: rotate(180deg);
+        }
+        .timeline-chevron {
+            transition: transform 0.3s ease;
+        }
+        .timeline-item.active .timeline-dot {
+            background-color: #D4AF37;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.85);
+        }
+
+        /* Subtle Image Zoom on Hover */
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.06);
+        }
+
+        /* Tab Panel Animation */
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-panel.active {
+            display: grid;
+            animation: fadeInTab 0.4s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-parchment">
+
+    <!-- Reading Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-[3px] w-0 z-[60] transition-all duration-75"></div>
+
+    <!-- 1. Sticky Minimalist Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/75 backdrop-blur-md border-b border-slateBorder/70">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#overview" class="flex items-center gap-3 group">
+                <svg class="w-7 h-7 text-gold transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 3L21.5 11.5L30.5 11.5L23.2 16.8L26 25.5L18 20.2L10 25.5L12.8 16.8L5.5 11.5L14.5 11.5L18 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="18" cy="30" r="2.2" fill="currentColor"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg md:text-xl tracking-[0.16em] text-parchment font-bold leading-none">ЧИНГИС ХААН</span>
+                    <span class="text-[10px] tracking-[0.24em] text-gold uppercase mt-1">Түүхэн Товчоон</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs tracking-[0.16em] uppercase text-sand font-medium">
+                <a href="#overview" class="hover:text-gold transition-colors">Нүүр</a>
+                <a href="#timeline" class="hover:text-gold transition-colors">Он дараалал</a>
+                <a href="#empire" class="hover:text-gold transition-colors">Төр ёс</a>
+                <a href="#military" class="hover:text-gold transition-colors">Цэргийн урлаг</a>
+                <a href="#gallery" class="hover:text-gold transition-colors">Галлерей</a>
+                <a href="#legacy" class="hover:text-gold transition-colors">Өв соёл</a>
+            </nav>
+
+            <!-- Mobile Menu Trigger -->
+            <button id="mobile-menu-btn" aria-label="Цэс нээх" class="lg:hidden p-2 text-parchment hover:text-gold transition-colors">
+                <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-lg border-b border-slateBorder px-6 py-6">
+            <nav class="flex flex-col gap-5 text-xs tracking-[0.2em] uppercase text-sand font-medium">
+                <a href="#overview" class="mobile-link hover:text-gold transition-colors">Нүүр</a>
+                <a href="#timeline" class="mobile-link hover:text-gold transition-colors">Он дараалал</a>
+                <a href="#empire" class="mobile-link hover:text-gold transition-colors">Төр ёс</a>
+                <a href="#military" class="mobile-link hover:text-gold transition-colors">Цэргийн урлаг</a>
+                <a href="#gallery" class="mobile-link hover:text-gold transition-colors">Галлерей</a>
+                <a href="#legacy" class="mobile-link hover:text-gold transition-colors">Өв соёл</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Full-Bleed Atmospheric Hero Section with Ken Burns & Canvas Embers -->
+        <section id="overview" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+            <!-- Hero Background Image with Ken Burns -->
+            <div class="absolute inset-0 z-0">
+                <img
+                    src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=2000&q=80"
+                    alt="Монголын уудам тал нутаг"
+                    class="w-full h-full object-cover ken-burns opacity-55"
+                    onerror="this.style.display='none'"
+                />
+                <!-- Fallback & Cinematic Dark Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/55 to-obsidian"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.12)_0%,rgba(11,13,16,0.4)_65%)]"></div>
+            </div>
+
+            <!-- Ambient Floating Steppe Embers Canvas -->
+            <canvas id="embers-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+            <!-- Hero Content -->
+            <div class="relative z-20 max-w-5xl mx-auto px-6 lg:px-10 text-center py-20">
+                <p class="inline-flex items-center gap-3 text-xs md:text-sm tracking-[0.32em] uppercase text-gold font-medium mb-6">
+                    <span class="w-8 h-[1px] bg-gold/60"></span>
+                    Их Монгол Улсыг Үндэслэгч · 1162–1227 он
+                    <span class="w-8 h-[1px] bg-gold/60"></span>
+                </p>
+
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl font-bold tracking-[0.06em] text-parchment leading-[1.08] drop-shadow-2xl">
+                    ЧИНГИС ХААН
+                </h1>
+                <p class="font-serif text-xl sm:text-2xl md:text-3xl italic text-goldLight tracking-[0.08em] mt-4">
+                    Дэлхийн хамгийн том эзэнт гүрнийг бүтээгч
+                </p>
+
+                <div class="hairline-gold w-56 mx-auto my-8"></div>
+
+                <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-parchment/85 leading-relaxed font-light mb-10">
+                    Онон мөрний сав газраас ургасан Тэмүүжин хэмээх нүүдэлчин хүү тархай бутархай Монгол аймгуудыг нэгтгэн, хууль ёс, шударга зарчим, гайхамшигт цэргийн ухаанаар Ази, Европыг холбосон Их Эзэнт Гүрнийг байгуулсан билээ.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#timeline" class="w-full sm:w-auto px-8 py-4 rounded bg-gold text-obsidian font-semibold text-xs tracking-[0.2em] uppercase hover:bg-goldLight transition-all duration-300 shadow-lg shadow-gold/20">
+                        Түүхэн замнал үзэх
+                    </a>
+                    <a href="#gallery" class="w-full sm:w-auto px-8 py-4 rounded border border-gold/40 bg-obsidian/50 backdrop-blur-sm text-parchment font-medium text-xs tracking-[0.2em] uppercase hover:border-gold hover:text-gold transition-all duration-300">
+                        Гэрэл зургийн цомог
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <a href="#metrics" aria-label="Доош гүйлгэх" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-sand/70 hover:text-gold transition-colors">
+                <span class="text-[10px] tracking-[0.25em] uppercase">Гүйлгэх</span>
+                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+            </a>
+        </section>
+
+        <!-- 3. Animated Historical Metrics Bar -->
+        <section id="metrics" class="bg-charcoal border-y border-slateBorder relative z-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-slateBorder">
+                    <div class="text-center lg:px-6 reveal">
+                        <p class="font-serif text-4xl md:text-5xl text-gold font-bold mb-2">
+                            <span class="counter" data-target="1206">0</span> он
+                        </p>
+                        <p class="text-xs tracking-[0.18em] uppercase text-parchment font-semibold mb-1">Их Монгол Улс</p>
+                        <p class="text-xs text-sand font-light">Их Хуралдайгаар Хаан ширээнд өргөмжлөгдөв</p>
+                    </div>
+                    <div class="text-center lg:px-6 reveal" style="transition-delay: 80ms;">
+                        <p class="font-serif text-4xl md:text-5xl text-gold font-bold mb-2">
+                            <span class="counter" data-target="24">0</span> сая км²
+                        </p>
+                        <p class="text-xs tracking-[0.18em] uppercase text-parchment font-semibold mb-1">Хамгийн том газар нутаг</p>
+                        <p class="text-xs text-sand font-light">Хүн төрөлхтний түүхэн дэх хамгийн том хуурай газрын гүрэн</p>
+                    </div>
+                    <div class="text-center lg:px-6 reveal" style="transition-delay: 160ms;">
+                        <p class="font-serif text-4xl md:text-5xl text-gold font-bold mb-2">
+                            <span class="counter" data-target="16">0</span> сая+
+                        </p>
+                        <p class="text-xs tracking-[0.18em] uppercase text-parchment font-semibold mb-1">Удам угсаа</p>
+                        <p class="text-xs text-sand font-light">Орчин үед Азийн эрэгтэйчүүдийн томоохон хэсгийн өвөг</p>
+                    </div>
+                    <div class="text-center lg:px-6 reveal" style="transition-delay: 240ms;">
+                        <p class="font-serif text-4xl md:text-5xl text-gold font-bold mb-2">
+                            <span class="counter" data-target="90">0</span>+ жил
+                        </p>
+                        <p class="text-xs tracking-[0.18em] uppercase text-parchment font-semibold mb-1">Монголын энх тайван</p>
+                        <p class="text-xs text-sand font-light">Торгоны замыг аюулгүй болгож дэлхийн худалдааг хөгжүүлэв</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Feature Monument Portrait Section -->
+        <section class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Statue Visual Card -->
+                <div class="lg:col-span-5 reveal-scale">
+                    <div class="relative rounded-lg overflow-hidden border border-gold/30 shadow-2xl group bg-charcoal aspect-[4/5]">
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Genghis_Khan_statue_complex%2C_Tsonjin_Boldog.jpg/960px-Genghis_Khan_statue_complex%2C_Tsonjin_Boldog.jpg"
+                            alt="Цонжин Болдог дахь Чингис хааны морьт хөшөө"
+                            class="w-full h-full object-cover img-zoom"
+                            onerror="this.src='https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <p class="text-[11px] tracking-[0.25em] uppercase text-gold font-semibold">Төв аймаг, Цонжин Болдог</p>
+                            <p class="font-serif text-xl text-parchment mt-1">Чингис хааны морьт хөшөөт цогцолбор</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Literary Quote & Narrative -->
+                <div class="lg:col-span-7 reveal">
+                    <p class="text-xs tracking-[0.28em] uppercase text-gold mb-4 font-semibold">Монгол түмний бахархал</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-parchment leading-tight mb-6">
+                        Нүүдэлчин соёл иргэншлийг дэлхийн түүхийн төвд авчирсан нь
+                    </h2>
+                    <p class="text-sand text-base leading-relaxed font-light mb-6">
+                        Чингис хаан нь зөвхөн агуу цэргийн жанжин төдийгүй ухаалаг төрийн зүтгэлтэн, хууль тогтоогч, дипломатч байсан юм. Тэрээр овгийн ялгаварлалыг халж, хүний гавьяа зүтгэл, үнэнч шударга чанарт суурилсан <strong>меритократ</strong> буюу чадварлаг хүмүүсийг дэмждэг төрийн тогтолцоог бий болгосон.
+                    </p>
+                    <blockquote class="border-l-2 border-gold pl-6 py-2 my-8 bg-charcoal/50 rounded-r">
+                        <p class="font-serif text-2xl italic text-goldLight leading-snug">
+                            «Хүмүүний бие хэврэг боловч алдар гавьяа, үйлс мөнх билээ.»
+                        </p>
+                        <footer class="text-xs tracking-[0.2em] uppercase text-sand mt-3">— Эзэн Богд Чингис Хаан</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Timeline Section (Түүхэн он дараалал) -->
+        <section id="timeline" class="py-24 lg:py-32 bg-charcoal border-y border-slateBorder px-6 lg:px-10">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[0.28em] uppercase text-gold mb-3 font-semibold">Он цагийн хэлхээс</p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-parchment">Түүхэн он дараалал</h2>
+                    <div class="hairline-gold w-36 mx-auto mt-6 mb-5"></div>
+                    <p class="text-sand text-sm md:text-base max-w-xl mx-auto font-light">
+                        Дор дурдсан үйл явдлууд дээр дарж дэлгэрэнгүй түүхэн тайлбарыг уншина уу.
+                    </p>
+                </div>
+
+                <div id="timeline-container" class="relative border-l border-slateBorder ml-3 md:ml-6 space-y-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Empire & Governance Section (Төр ёс ба Засаглал) -->
+        <section id="empire" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal gap-4">
+                <div>
+                    <p class="text-xs tracking-[0.28em] uppercase text-gold mb-3 font-semibold">Засаглал ба Хууль</p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-parchment">Их Засаг ба Төр ёс</h2>
+                </div>
+                <p class="text-sand text-sm md:text-base max-w-md font-light">
+                    Өргөн уудам газар нутгийг зөвхөн зэвсгээр бус, харин шударга хууль, хурдан харилцаа холбоо, шашин шүтэх эрх чөлөөгөөр удирдаж байв.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <article class="glass-card rounded-lg overflow-hidden group reveal">
+                    <div class="h-44 overflow-hidden relative bg-charcoal">
+                        <img
+                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80"
+                            alt="Эртний бичээс ба хууль"
+                            class="w-full h-full object-cover img-zoom opacity-70"
+                            onerror="this.style.display='none'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                        <span class="absolute top-4 left-5 text-xs tracking-[0.25em] uppercase text-gold font-semibold">01 · Хууль зүй</span>
+                    </div>
+                    <div class="p-7 lg:p-8">
+                        <h3 class="font-serif text-2xl text-parchment mb-3">Их Засаг хууль</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Хулгай дээрэм, хүн хулгайлах, овгийн өс хонзонг хатуу хориглож, элч төлөөлөгч болон худалдаачдын аюулгүй байдлыг хамгаалсан дэлхийн анхны цогц хуулиудын нэг. Хууль нь хаан, харц ялгалгүй хүн бүрт тэгш үйлчилдэг байв.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="glass-card rounded-lg overflow-hidden group reveal" style="transition-delay: 80ms;">
+                    <div class="h-44 overflow-hidden relative bg-charcoal">
+                        <img
+                            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"
+                            alt="Өртөө ба хурдан элч"
+                            class="w-full h-full object-cover img-zoom opacity-70"
+                            onerror="this.style.display='none'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                        <span class="absolute top-4 left-5 text-xs tracking-[0.25em] uppercase text-gold font-semibold">02 · Харилцаа холбоо</span>
+                    </div>
+                    <div class="p-7 lg:p-8">
+                        <h3 class="font-serif text-2xl text-parchment mb-3">Өртөөний тогтолцоо</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Эзэнт гүрний даяар 25–30 км тутамд байгуулсан өртөөний сүлжээ. Алтан болон мөнгөн пайз зүүсэн элч нар морь солих замаар өдөрт 300 хүртэлх км зам туулж, төрийн мэдээг шуурхай хүргэдэг байв.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="glass-card rounded-lg overflow-hidden group reveal" style="transition-delay: 160ms;">
+                    <div class="h-44 overflow-hidden relative bg-charcoal">
+                        <img
+                            src="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=900&q=80"
+                            alt="Шашин шүтэх эрх чөлөө"
+                            class="w-full h-full object-cover img-zoom opacity-70"
+                            onerror="this.style.display='none'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                        <span class="absolute top-4 left-5 text-xs tracking-[0.25em] uppercase text-gold font-semibold">03 · Эрх чөлөө</span>
+                    </div>
+                    <div class="p-7 lg:p-8">
+                        <h3 class="font-serif text-2xl text-parchment mb-3">Шашин шүтэх эрх чөлөө</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Мөнх тэнгэрийн үзэлд тулгуурлан Будда, Христ, Ислам, Дао зэрэг бүх шашны сүм хийд, лам санваартнуудыг татвараас чөлөөлж, чөлөөтэй шүтэх эрхийг хуулиар баталгаажуулсан билээ.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="glass-card rounded-lg overflow-hidden group reveal" style="transition-delay: 240ms;">
+                    <div class="h-44 overflow-hidden relative bg-charcoal">
+                        <img
+                            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+                            alt="Чадвар дээр суурилсан засаглал"
+                            class="w-full h-full object-cover img-zoom opacity-70"
+                            onerror="this.style.display='none'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+                        <span class="absolute top-4 left-5 text-xs tracking-[0.25em] uppercase text-gold font-semibold">04 · Шударга ёс</span>
+                    </div>
+                    <div class="p-7 lg:p-8">
+                        <h3 class="font-serif text-2xl text-parchment mb-3">Меритократ засаглал</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Гарал үүсэл, язгуураар бус зөвхөн авьяас чадвар, үнэнч шударга байдлаар нь тушаал дэвшүүлдэг байв. Дархны хүү Сүбээдэй, дайсны цэрэг байсан Зэв нар дэлхийн шилдэг жанжид болсон түүхтэй.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 7. Interactive Military Strategy Tabs (Цэргийн урлаг) -->
+        <section id="military" class="py-24 lg:py-32 bg-charcoal border-y border-slateBorder px-6 lg:px-10">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <p class="text-xs tracking-[0.28em] uppercase text-gold mb-3 font-semibold">Тактик ба Зохион байгуулалт</p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-parchment">Цэргийн урлаг ба шинэчлэл</h2>
+                    <div class="hairline-gold w-36 mx-auto mt-6"></div>
+                </div>
+
+                <!-- Interactive Tabs Navigation -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10 reveal" role="tablist">
+                    <button type="button" data-tab="decimal" class="tab-btn px-6 py-3 rounded text-xs tracking-[0.18em] uppercase font-semibold bg-gold text-obsidian transition-all duration-300">
+                        Аравтын тогтолцоо
+                    </button>
+                    <button type="button" data-tab="archery" class="tab-btn px-6 py-3 rounded text-xs tracking-[0.18em] uppercase font-semibold border border-slateBorder text-sand hover:border-gold hover:text-gold transition-all duration-300">
+                        Эвэрт нум ба морьтон
+                    </button>
+                    <button type="button" data-tab="siege" class="tab-btn px-6 py-3 rounded text-xs tracking-[0.18em] uppercase font-semibold border border-slateBorder text-sand hover:border-gold hover:text-gold transition-all duration-300">
+                        Бүслэлтийн техник
+                    </button>
+                </div>
+
+                <!-- Tab 1: Decimal System -->
+                <div id="tab-decimal" class="tab-panel active grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                        <div class="glass-card p-6 rounded-lg text-center">
+                            <p class="font-serif text-4xl text-gold font-bold">10</p>
+                            <p class="text-sm font-semibold text-parchment tracking-widest uppercase mt-2">Аравт</p>
+                            <p class="text-xs text-sand mt-1 font-light">Ах дүү шиг нягт холбогдсон үндсэн нэгж</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-lg text-center">
+                            <p class="font-serif text-4xl text-gold font-bold">100</p>
+                            <p class="text-sm font-semibold text-parchment tracking-widest uppercase mt-2">Зуут</p>
+                            <p class="text-xs text-sand mt-1 font-light">Арван аравтаас бүрдсэн салаа</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-lg text-center">
+                            <p class="font-serif text-4xl text-gold font-bold">1,000</p>
+                            <p class="text-sm font-semibold text-parchment tracking-widest uppercase mt-2">Мянгат</p>
+                            <p class="text-xs text-sand mt-1 font-light">Цэрэг, захиргааны гол нэгж</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-lg text-center">
+                            <p class="font-serif text-4xl text-gold font-bold">10,000</p>
+                            <p class="text-sm font-semibold text-parchment tracking-widest uppercase mt-2">Түмт</p>
+                            <p class="text-xs text-sand mt-1 font-light">Бие даасан томоохон армийн корпус</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <h3 class="font-serif text-2xl text-goldLight mb-4">Төмөр сахилга бат</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light mb-4">
+                            Хуучин овог, аймгийн бүтцийг халж, янз бүрийн овгийн дайчдыг хольж аравтын системд оруулснаар ганцхан Чингис хаанд үнэнч, эв нэгдэлтэй асар хүчирхэг армийг бий болгожээ.
+                        </p>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Хэрэв нэг дайчин тулаанаас ухарвал аравтын бүх гишүүд хариуцлага хүлээдэг хатуу зарчим нь тэднийг хэзээ ч салшгүй нөхөрлөлд нэгтгэсэн юм.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Archery & Cavalry -->
+                <div id="tab-archery" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 rounded-lg overflow-hidden border border-gold/25 aspect-video bg-obsidian">
+                        <img
+                            src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80"
+                            alt="Монгол морьт цэрэг"
+                            class="w-full h-full object-cover opacity-85"
+                            onerror="this.style.display='none'"
+                        />
+                    </div>
+                    <div class="lg:col-span-6">
+                        <h3 class="font-serif text-2xl text-goldLight mb-4">Хуурмаг ухралт ба хол тусгал</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light mb-4">
+                            Эвэр, хулс, шөрмөсөөр урласан Монгол нийлмэл нум нь тухайн үеийн хамгийн хол тусгалтай, хүчирхэг зэвсэг байв. Дайчин бүр 3–5 сэлгэх морьтой явдаг тул өдөрт 100 гаруй км хурдтай давшиж чаддаг байв.
+                        </p>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Мөн дайснаа урхинд оруулах зорилготой «хуурмаг ухралт»-ын тактик нь дэлхийн олон алдартай тулаанд ялалт авчирсан билээ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Siege Engineering -->
+                <div id="tab-siege" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 rounded-lg overflow-hidden border border-gold/25 aspect-video bg-obsidian">
+                        <img
+                            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+                            alt="Бүслэлтийн техник ба тал нутаг"
+                            class="w-full h-full object-cover opacity-85"
+                            onerror="this.style.display='none'"
+                        />
+                    </div>
+                    <div class="lg:col-span-6">
+                        <h3 class="font-serif text-2xl text-goldLight mb-4">Инженерийн хурдан дасан зохицол</h3>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light mb-4">
+                            Нүүдэлчид бэхлэлттэй хотуудыг эзлэн авахын тулд эзлэгдсэн орнуудын чадварлаг дархан, инженерүүдийг амь насыг нь өршөөж армидаа нэгтгэсэн юм.
+                        </p>
+                        <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                            Харвадаг оньст төхөөрөмж, чулуу шидэгч, гол мөрний урсгалыг өөрчлөх зэрэг шинэлэг аргуудыг ашиглан тухайн үеийн хамгийн бат бэх хэрмүүдийг эвдэж чаджээ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Interactive Visual Gallery with Lightbox (Галлерей) -->
+        <section id="gallery" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-xs tracking-[0.28em] uppercase text-gold mb-3 font-semibold">Дүрслэх урлаг ба байгаль</p>
+                <h2 class="font-serif text-3xl md:text-5xl text-parchment">Гэрэл зургийн галлерей</h2>
+                <div class="hairline-gold w-36 mx-auto mt-6 mb-4"></div>
+                <p class="text-sand text-sm md:text-base font-light">Зураг дээр дарж томруулж үзнэ үү.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item group relative rounded-lg overflow-hidden border border-slateBorder cursor-pointer aspect-[4/3] bg-charcoal reveal">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Genghis_Khan_statue_complex%2C_Tsonjin_Boldog.jpg/960px-Genghis_Khan_statue_complex%2C_Tsonjin_Boldog.jpg"
+                        alt="Цонжин Болдог — Чингис хааны морьт хөшөө"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="this.src='https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=900&q=80'"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                        <div>
+                            <p class="text-[10px] tracking-[0.2em] uppercase text-gold">Хөшөө дурсгал</p>
+                            <p class="font-serif text-lg text-parchment">Цонжин Болдог цогцолбор</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item group relative rounded-lg overflow-hidden border border-slateBorder cursor-pointer aspect-[4/3] bg-charcoal reveal" style="transition-delay: 80ms;">
+                    <img
+                        src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=80"
+                        alt="Монгол морьд ба тал нутаг"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80'"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                        <div>
+                            <p class="text-[10px] tracking-[0.2em] uppercase text-gold">Нүүдэлчин өв</p>
+                            <p class="font-serif text-lg text-parchment">Тал нутгийн хурдан хүлэг</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item group relative rounded-lg overflow-hidden border border-slateBorder cursor-pointer aspect-[4/3] bg-charcoal reveal" style="transition-delay: 160ms;">
+                    <img
+                        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+                        alt="Монголын уулс ба мөрөн"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="this.style.display='none'"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                        <div>
+                            <p class="text-[10px] tracking-[0.2em] uppercase text-gold">Байгалийн үзэсгэлэн</p>
+                            <p class="font-serif text-lg text-parchment">Хэнтийн нуруу ба Онон мөрөн</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="fixed inset-0 z-[70] hidden bg-obsidian/95 backdrop-blur-md items-center justify-center p-6">
+            <button id="lightbox-close" aria-label="Хаах" class="absolute top-6 right-6 text-parchment hover:text-gold transition-colors p-2">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="max-w-4xl w-full text-center">
+                <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto mx-auto rounded-lg border border-gold/40 shadow-2xl">
+                <p id="lightbox-caption" class="font-serif text-xl text-goldLight mt-5"></p>
+            </div>
+        </div>
+
+        <!-- 9. Cultural & Historical Legacy (Өв соёл) -->
+        <section id="legacy" class="py-24 lg:py-32 bg-charcoal border-t border-slateBorder px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 reveal">
+                    <p class="text-xs tracking-[0.28em] uppercase text-gold mb-3 font-semibold">Дэлхийд үлдээсэн мөр</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-parchment leading-tight mb-6">
+                        Соёл ба түүхэн өв
+                    </h2>
+                    <p class="text-sand text-sm md:text-base leading-relaxed font-light">
+                        Чингис хааны байгуулсан Их Монгол Улс нь зөвхөн дайн байлдааны түүх бус, харин Дорно, Өрнийн соёл, худалдаа, шинжлэх ухаан, дипломат харилцааг анх удаа нэгтгэсэн даяаршлын эхлэл байлаа.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5 reveal" style="transition-delay: 100ms;">
+                    <div class="glass-card p-7 rounded-lg">
+                        <h3 class="font-serif text-xl text-goldLight mb-2">Монголын Энх Тайван (Pax Mongolica)</h3>
+                        <p class="text-sand text-sm leading-relaxed font-light">
+                            Торгоны замыг аюулгүй болгосноор Европ, Ойрхи Дорнод, Хятадын хооронд цаас, дарь, луужин, хэвлэлийн технологи, одон орон судлалын мэдлэг саадгүй солилцогджээ.
+                        </p>
+                    </div>
+                    <div class="glass-card p-7 rounded-lg">
+                        <h3 class="font-serif text-xl text-goldLight mb-2">Үндэсний Монгол бичиг</h3>
+                        <p class="text-sand text-sm leading-relaxed font-light">
+                            1204 онд Уйгуржин Монгол бичгийг төрийн албан ёсны бичиг болгон баталснаар Монголын түүх, хууль цааз, уран зохиол хойч үедээ өвлөгдөн үлдсэн юм.
+                        </p>
+                    </div>
+                    <div class="glass-card p-7 rounded-lg">
+                        <h3 class="font-serif text-xl text-goldLight mb-2">Тэнцвэртэй түүхэн хандлага</h3>
+                        <p class="text-sand text-sm leading-relaxed font-light">
+                            Орчин үеийн түүхчид түүнийг нэг талаас харгис ширүүн байлдан дагуулагч, нөгөө талаас дэлхийн дипломат ёс, олон улсын худалдаа, шашны эрх чөлөөг дэмжигч агуу шинэчлэгч хэмээн цогцоор нь судалдаг.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. Clean Editorial Footer -->
+    <footer class="bg-obsidian border-t border-slateBorder py-14 px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-serif tracking-[0.2em] text-parchment text-base font-bold">ЧИНГИС ХААН</p>
+                <p class="text-xs text-sand/70 mt-2 font-light">
+                    © 2026 Түүхэн Товчоон. Улаанбаатар хот, Монгол Улс.
+                </p>
+            </div>
+            <nav class="flex flex-wrap items-center justify-center gap-6 text-[11px] tracking-[0.18em] uppercase text-sand">
+                <a href="#overview" class="hover:text-gold transition-colors">Нүүр</a>
+                <a href="#timeline" class="hover:text-gold transition-colors">Он дараалал</a>
+                <a href="#empire" class="hover:text-gold transition-colors">Төр ёс</a>
+                <a href="#military" class="hover:text-gold transition-colors">Цэргийн урлаг</a>
+                <a href="#gallery" class="hover:text-gold transition-colors">Галлерей</a>
+                <a href="#legacy" class="hover:text-gold transition-colors">Өв соёл</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript for Modern Interactivity & Animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Reading Progress Bar
+            const progressBar = document.getElementById('progress-bar');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = `${scrollPercent}%`;
+            });
+
+            // 2. Mobile Navigation Drawer
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    iconOpen.classList.toggle('hidden', isHidden);
+                    iconClose.classList.toggle('hidden', !isHidden);
+                });
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 3. Ambient Floating Steppe Embers Canvas
+            const canvas = document.getElementById('embers-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+
+                const resizeCanvas = () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = canvas.parentElement.offsetHeight;
+                };
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                for (let i = 0; i < 42; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2 + 0.6,
+                        dx: (Math.random() - 0.5) * 0.4,
+                        dy: -(Math.random() * 0.55 + 0.2),
+                        alpha: Math.random() * 0.55 + 0.15
+                    });
+                }
+
+                const animateEmbers = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(p => {
+                        p.x += p.dx;
+                        p.y += p.dy;
+                        if (p.y < -10) {
+                            p.y = canvas.height + 10;
+                            p.x = Math.random() * canvas.width;
+                        }
+                        if (p.x < -10) p.x = canvas.width + 10;
+                        if (p.x > canvas.width + 10) p.x = -10;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+                        ctx.fill();
+                    });
+                    requestAnimationFrame(animateEmbers);
+                };
+                animateEmbers();
+            }
+
+            // 4. Interactive Timeline Data (Mongolian Cyrillic)
+            const timelineData = [
+                {
+                    year: '1162 он',
+                    title: 'Тэмүүжин мэндэлсэн нь',
+                    text: 'Онон мөрний хөвөөнд орших Дэлүүн Болдог хэмээх газарт Боржигин овгийн Есүхэй баатрын хүү болж мэндэлжээ. Бага насандаа хүнд хэцүү амьдралыг туулж, хүлээцтэй, ухаалаг, зоримог зан чанарыг төлөвшүүлсэн байна.'
+                },
+                {
+                    year: '1180–1204 он',
+                    title: 'Талын аймгуудыг нэгтгэв',
+                    text: 'Олон жилийн ухаалаг дипломат бодлого, анд нөхөрлөл, шийдвэртэй тулаануудын үр дүнд Мэргид, Татар, Хэрэйд, Найман зэрэг хүчирхэг аймгуудыг нэгтгэн нэгдсэн Монгол үндэстний суурийг тавьжээ.'
+                },
+                {
+                    year: '1206 он',
+                    title: 'Их Монгол Улс байгуулагдсан нь',
+                    text: 'Онон мөрний эхэнд болсон Их Хуралдайгаар есөн хөлт цагаан тугийн дор Тэмүүжинг «Чингис Хаан» хэмээн өргөмжилж, Их Засаг хууль болон аравтын тогтолцоог албан ёсоор баталжээ.'
+                },
+                {
+                    year: '1211–1215 он',
+                    title: 'Хойд Хятад дахь аян дайн',
+                    text: 'Алтан улсын эсрэг хийсэн аян дайны үеэр Монгол цэргүүд хот бүслэх, галт зэвсэг болон инженерийн нарийн техникүүдийг богино хугацаанд эзэмшиж, Жунду (одоогийн Бээжин) хотыг эзэлжээ.'
+                },
+                {
+                    year: '1219–1221 он',
+                    title: 'Хорезмын эзэнт гүрний эсрэг дайн',
+                    text: 'Элч төлөөлөгч, худалдаачдыг хороосон явдалд хариу барин Төв Ази руу давшиж, Бухар, Самарканд зэрэг томоохон хотуудыг эзлэн авснаар эзэнт гүрний хил хязгаар Каспийн тэнгист хүрчээ.'
+                },
+                {
+                    year: '1227 он',
+                    title: 'Тэнгэрт хальсан ба өв залгамжлал',
+                    text: 'Тангудын эсрэг хийсэн сүүлчийн аян дайны үеэр 1227 онд тэнгэрт хальжээ. Өөрийн гутгаар хүү Өгөдэйд хаан ширээгээ гэрээсэлж үлдээсэн тул Их Монгол Улс улам өргөжин тэлсэн билээ.'
+                }
+            ];
+
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineData.forEach((item, idx) => {
+                const isFirst = idx === 0;
+                const el = document.createElement('div');
+                el.className = `timeline-item pl-8 md:pl-12 relative reveal ${isFirst ? 'active' : ''}`;
+                el.innerHTML = `
+                    <span class="timeline-dot absolute -left-[6.5px] top-6 w-3 h-3 rounded-full bg-slateBorder ring-4 ring-charcoal transition-all duration-300"></span>
+                    <button type="button" class="timeline-trigger w-full text-left glass-card rounded-lg p-6 md:p-7">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <span class="font-serif text-gold text-lg md:text-xl tracking-wider font-semibold">${item.year}</span>
+                                <h3 class="font-serif text-parchment text-xl md:text-2xl mt-1">${item.title}</h3>
+                            </div>
+                            <svg class="timeline-chevron w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                        <div class="timeline-content">
+                            <p class="text-sand text-sm md:text-base leading-relaxed mt-5 pt-5 border-t border-slateBorder/80 font-light">${item.text}</p>
+                        </div>
+                    </button>
+                `;
+                timelineContainer.appendChild(el);
+            });
+
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach(item => {
+                item.querySelector('.timeline-trigger').addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    timelineItems.forEach(other => other.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            // 5. Interactive Military Tabs
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    tabBtns.forEach(b => {
+                        b.classList.remove('bg-gold', 'text-obsidian');
+                        b.classList.add('border', 'border-slateBorder', 'text-sand');
+                    });
+                    btn.classList.add('bg-gold', 'text-obsidian');
+                    btn.classList.remove('border', 'border-slateBorder', 'text-sand');
+
+                    tabPanels.forEach(panel => {
+                        panel.classList.remove('active');
+                        panel.classList.add('hidden');
+                    });
+                    const activePanel = document.getElementById(`tab-${target}`);
+                    if (activePanel) {
+                        activePanel.classList.remove('hidden');
+                        activePanel.classList.add('active');
+                    }
+                });
+            });
+
+            // 6. Gallery Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.gallery-item').forEach(card => {
+                card.addEventListener('click', () => {
+                    const img = card.querySelector('img');
+                    lightboxImg.src = img.src;
+                    lightboxCaption.textContent = img.alt;
+                    lightbox.classList.remove('hidden');
+                    lightbox.classList.add('flex');
+                });
+            });
+
+            const closeLightbox = () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            };
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            // 7. Animated Number Counters & Scroll Reveal via IntersectionObserver
+            const animateCounter = (el) => {
+                const target = parseInt(el.dataset.target, 10);
+                const duration = 1600;
+                const startTime = performance.now();
+                const update = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.floor(eased * target);
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        el.textContent = target;
+                    }
+                };
+                requestAnimationFrame(update);
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        entry.target.querySelectorAll('.counter').forEach(c => {
+                            if (!c.dataset.done) {
+                                c.dataset.done = 'true';
+                                animateCounter(c);
+                            }
+                        });
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal, .reveal-scale').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
